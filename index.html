@@ -375,7 +375,109 @@ body {
     align-items: flex-start;
   }
 }
-</style></head>
+/* NURLI HAYOT — PREMIUM PRODUCT CARDS */
+
+.catalogMain .product {
+  position: relative;
+  background: #fff;
+  border: 1px solid #eee6df;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(30, 20, 10, .05);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.catalogMain .product:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 35px rgba(30, 20, 10, .13);
+  border-color: #d7b56d;
+}
+
+.catalogMain .product img {
+  display: block;
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  background: #f7f5f2;
+  transition: transform .4s ease;
+}
+
+.catalogMain .product:hover img {
+  transform: scale(1.045);
+}
+
+.catalogMain .pbody {
+  padding: 18px;
+}
+
+.catalogMain .pname {
+  color: #242424;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  min-height: 48px;
+}
+
+.catalogMain .pcat {
+  color: #999;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.catalogMain .priceRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #f0ece7;
+}
+
+.catalogMain .price {
+  color: #bd171f;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.catalogMain .add {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: #c71920;
+  color: #fff;
+  font-size: 27px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(199, 25, 32, .2);
+  transition: .2s ease;
+}
+
+.catalogMain .add:hover {
+  background: #a90f17;
+  color: #f5d58b;
+  transform: scale(1.06);
+}
+
+.catalogMain .add:active {
+  transform: scale(.94);
+}
+
+@media (max-width: 520px) {
+  .catalogMain .product img {
+    height: 220px;
+  }
+
+  .catalogMain .pbody {
+    padding: 15px;
+  }
+
+  .catalogMain .price {
+    font-size: 17px;
+  }
+}</style></head>
 <body>
 <div class="top" id="announcement">SIFATLI SANTEXNIKA · UYINGIZ UCHUN ISHONCHLI TANLOV</div>
 <header class="wrap nav"><div class="brand">NURLI HAYOT<small id="tagline">SANTEXNIKA VA HAMMOM JIHOZLARI</small></div><nav class="links"><a href="#home" data-i="home">Bosh sahifa</a><a href="#products" data-i="products">Mahsulotlar</a><a href="#about" data-i="about">Biz haqimizda</a><a href="#contact" data-i="contact">Aloqa</a></nav><div class="actions"><select class="lang" id="lang"><option value="uz">UZ</option><option value="ru">RU</option></select><button class="cartbtn" onclick="openCart()" id="cartLabel">Savat <span id="count">0</span></button></div></header>
