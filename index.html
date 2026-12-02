@@ -250,13 +250,162 @@ body {
   .product img { height: 165px !important; }
   .pbody { padding: 12px !important; }
 }
+/* NURLI HAYOT PREMIUM CATALOG */
+.catalogSection {
+  padding: 65px 0;
+  background: #f7f7f7;
+}
 
+.catalogLayout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 30px;
+  align-items: start;
+}
+
+.catalogSidebar {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.05);
+}
+
+.catalogSidebar h3 {
+  margin: 0 0 18px;
+  font-size: 19px;
+  color: #222;
+}
+
+.catalogSidebar .filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.catalogSidebar .filter {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.catalogSidebar .filter:hover,
+.catalogSidebar .filter.active {
+  background: #c71920;
+  color: #fff;
+  border-color: #c71920;
+}
+
+.catalogMain {
+  min-width: 0;
+}
+
+.catalogTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 17px 20px;
+  margin-bottom: 20px;
+  border-left: 4px solid #c71920;
+  color: #444;
+  font-weight: 600;
+}
+
+.catalogMain .products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.catalogMain .product {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.catalogMain .product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.09);
+}
+
+.catalogMain .product img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .catalogLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogSidebar .filters {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .catalogSidebar .filter {
+    width: auto;
+  }
+
+  .catalogMain .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .catalogMain .products {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogTop {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 </style></head>
 <body>
 <div class="top" id="announcement">SIFATLI SANTEXNIKA · UYINGIZ UCHUN ISHONCHLI TANLOV</div>
 <header class="wrap nav"><div class="brand">NURLI HAYOT<small id="tagline">SANTEXNIKA VA HAMMOM JIHOZLARI</small></div><nav class="links"><a href="#home" data-i="home">Bosh sahifa</a><a href="#products" data-i="products">Mahsulotlar</a><a href="#about" data-i="about">Biz haqimizda</a><a href="#contact" data-i="contact">Aloqa</a></nav><div class="actions"><select class="lang" id="lang"><option value="uz">UZ</option><option value="ru">RU</option></select><button class="cartbtn" onclick="openCart()" id="cartLabel">Savat <span id="count">0</span></button></div></header>
 <main><section class="hero" id="home"><div class="wrap heroGrid"><div><div class="eyebrow" id="heroEyebrow">NURLI HAYOT DO‘KONIGA XUSH KELIBSIZ</div><h1 id="heroTitle">Har bir uyga<br>qulaylik va fayz.</h1><p id="heroText">Zamonaviy santexnika va hammom jihozlari — sifat, nafis dizayn va kundalik qulaylik bir joyda.</p><a href="#products"><button class="primary" id="shopNow">Mahsulotlarni ko‘rish →</button></a></div><div class="heroPic"><div class="heroTag" id="heroTag">SIFAT VA ISHONCH — HAR KUN</div></div></div></section>
-<section class="section wrap" id="products"><div class="sectionHead"><div><div class="eyebrow" id="collectionEyebrow">BIZNING TANLOV</div><h2 id="collectionTitle">Mashhur mahsulotlar</h2><div class="sub" id="collectionSub">Uyingiz uchun kerakli santexnika mahsulotlarini tanlang.</div></div></div><div class="filters" id="filters"></div><div class="products" id="productGrid"></div></section>
+<section class="section catalogSection" id="products">
+  <div class="wrap">
+    <div class="sectionHead">
+      <div>
+        <div class="eyebrow" id="collectionEyebrow">BIZNING TANLOV</div>
+        <h2 id="collectionTitle">Mahsulotlar katalogi</h2>
+        <div class="sub" id="collectionSub">Uyingiz uchun kerakli santexnika mahsulotlarini tanlang.</div>
+      </div>
+    </div>
+
+    <div class="catalogLayout">
+      <aside class="catalogSidebar">
+        <h3>Kategoriyalar</h3>
+        <div class="filters" id="filters"></div>
+      </aside>
+
+      <div class="catalogMain">
+        <div class="catalogTop">
+          <span>NURLI HAYOT — Mahsulotlar</span>
+          <span>Sifat va ishonch</span>
+        </div>
+        <div class="products" id="productGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="features" id="about"><div class="wrap featureGrid"><div class="feature"><div>✦</div><div><b id="f1">Sifatli mahsulotlar</b><span id="f1s">Tanlangan va ishonchli jihozlar</span></div></div><div class="feature"><div>◷</div><div><b id="f2">Qulay buyurtma</b><span id="f2s">Bir necha bosqichda rasmiylashtiring</span></div></div><div class="feature"><div>♡</div><div><b id="f3">Mijozlar e’tibori</b><span id="f3s">Sizga yordam berishga tayyormiz</span></div></div></div></section></main>
 <footer class="footer" id="contact"><div class="wrap footerGrid"><div><div class="brand">NURLI HAYOT</div><p id="footDesc">Santexnika va hammom jihozlari do‘koni.</p></div><div><b id="contactTitle">Bog‘lanish</b><p id="phoneText">Telefon: +998 98 200 51 00</p><p id="addressText">Manzil: Andijon viloyati, Asaka shahri. Mo‘ljal: Bunyodkor qurilish mollari do‘koni</p></div><div>© 2026 NURLI HAYOT</div></div></footer>
 </main>
