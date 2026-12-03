@@ -4,23 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#b71922">
-<title>NURLI HAYOT — Santexnika va hammom jihozlari</title>
+<meta name="theme-color" content="#251d1b">
+<title>NURLI HAYOT — Santexnika do‘koni</title>
 
 <style>
 :root{
-  --red:#bd171f;
-  --red-dark:#941018;
+  --red:#b71922;
+  --red-dark:#87121a;
   --gold:#c5a15e;
-  --ink:#272321;
+  --ink:#292321;
   --muted:#77716c;
   --cream:#faf7f3;
   --line:#eee5dc;
   --white:#fff;
+  --dark:#251d1b;
   --shadow:0 12px 35px rgba(35,25,15,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{
   margin:0;
   color:var(--ink);
@@ -31,91 +32,150 @@ button,input,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit}
 .wrap{width:min(1240px,92%);margin:auto}
+img{max-width:100%}
 
 /* TOP BAR */
 .top{
-  background:var(--red-dark);
-  color:#fff;
+  background:var(--dark);
+  color:#e8c98e;
   text-align:center;
-  padding:11px 15px;
-  font-size:11px;
-  letter-spacing:1.5px;
+  padding:10px 15px;
+  font-size:10px;
+  letter-spacing:2px;
   font-weight:700;
 }
 
-/* NAVIGATION */
+/* PREMIUM HEADER */
 .nav{
-  min-height:86px;
+  position:sticky;
+  top:0;
+  z-index:40;
+  min-height:88px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:25px;
+  background:rgba(255,255,255,.97);
   border-bottom:1px solid var(--line);
-  background:#fff;
+  box-shadow:0 5px 25px rgba(35,25,15,.045);
+  backdrop-filter:blur(12px);
 }
 .brand{
   color:var(--red);
-  font-size:25px;
+  font-family:Georgia,serif;
+  font-size:27px;
   font-weight:900;
-  letter-spacing:1.5px;
+  letter-spacing:2px;
   white-space:nowrap;
 }
 .brand small{
   display:block;
-  color:var(--gold);
+  color:#b18b4e;
+  font-family:Arial,sans-serif;
   font-size:9px;
-  letter-spacing:2px;
-  margin-top:5px;
+  letter-spacing:2.2px;
+  margin-top:6px;
   font-weight:700;
 }
 .links{
   display:flex;
   align-items:center;
-  gap:27px;
+  gap:29px;
 }
 .links a{
+  position:relative;
   text-decoration:none;
-  font-size:13px;
-  font-weight:700;
-  transition:.2s;
+  color:#39312d;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.5px;
+  padding:10px 0;
+  transition:.25s;
+}
+.links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:2px;
+  width:0;
+  height:2px;
+  background:var(--red);
+  transition:.25s;
 }
 .links a:hover{color:var(--red)}
+.links a:hover::after{width:100%}
 .actions{
   display:flex;
   align-items:center;
   gap:12px;
 }
 .lang{
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:11px 12px;
+  border:1px solid #e8dfd6;
+  border-radius:30px;
+  padding:11px 14px;
   background:#fff;
-  color:var(--ink);
-  font-weight:700;
+  color:#39312d;
+  font-size:12px;
+  font-weight:800;
 }
 .cartbtn{
   border:0;
-  border-radius:8px;
-  padding:13px 18px;
+  border-radius:30px;
+  padding:13px 20px;
   color:#fff;
-  background:var(--red);
-  font-weight:700;
-  transition:.2s;
+  background:linear-gradient(135deg,#bd171f,#861018);
+  font-size:12px;
+  font-weight:800;
+  box-shadow:0 6px 18px rgba(189,23,31,.18);
+  transition:.25s;
 }
-.cartbtn:hover{background:var(--red-dark)}
+.cartbtn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 9px 22px rgba(189,23,31,.28);
+}
 .cartbtn span{
   display:inline-block;
   margin-left:7px;
   background:#fff;
-  color:var(--red);
+  color:#a9151d;
   border-radius:30px;
   padding:3px 8px;
 }
+.mobileMenuBtn{
+  display:none;
+  width:42px;
+  height:42px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+  color:var(--red);
+  font-size:22px;
+}
+.mobileMenu{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  padding:12px 4% 20px;
+  background:#fff;
+  border-top:1px solid var(--line);
+  box-shadow:0 15px 25px rgba(0,0,0,.08);
+}
+.mobileMenu.open{display:grid}
+.mobileMenu a{
+  padding:14px 5px;
+  border-bottom:1px solid #f1ebe5;
+  text-decoration:none;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+}
 
-/* HERO */
+/* HERO BANNER */
 .hero{
   padding:65px 0;
-  background:linear-gradient(120deg,#fff 0%,#fff8f3 55%,#f8eee5 100%);
+  background:linear-gradient(120deg,#fff 0%,#fff9f3 55%,#f6eee5 100%);
 }
 .heroGrid{
   display:grid;
@@ -214,7 +274,7 @@ a{color:inherit}
   box-shadow:0 5px 20px rgba(0,0,0,.1);
 }
 
-/* CATALOG */
+/* CATALOG — EXISTING PRODUCTS PRESERVED */
 .catalogSection{
   padding:75px 0 85px;
   background:#f7f5f2;
@@ -243,7 +303,7 @@ a{color:inherit}
   padding:22px;
   box-shadow:var(--shadow);
   position:sticky;
-  top:15px;
+  top:105px;
 }
 .catalogSidebar h3{
   margin:0 0 18px;
@@ -354,7 +414,98 @@ a{color:inherit}
   transform:scale(1.06);
 }
 
-/* FEATURES */
+/* ABOUT SECTION */
+.aboutSection{
+  position:relative;
+  overflow:hidden;
+  padding:90px 0;
+  background:#fff;
+}
+.aboutGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:65px;
+}
+.aboutVisual{
+  position:relative;
+  min-height:390px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:24px;
+  background:linear-gradient(145deg,#f5eee5,#fbf8f3);
+  overflow:hidden;
+}
+.aboutVisual::before{
+  content:"";
+  position:absolute;
+  width:280px;
+  height:280px;
+  border:1px solid rgba(181,139,78,.4);
+  border-radius:50%;
+}
+.aboutVisualInner{
+  position:relative;
+  text-align:center;
+  padding:35px;
+}
+.aboutMonogram{
+  font-family:Georgia,serif;
+  font-size:76px;
+  font-weight:bold;
+  letter-spacing:5px;
+  color:var(--red);
+}
+.aboutVisualInner small{
+  display:block;
+  color:#9b7846;
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:800;
+  margin-top:8px;
+}
+.aboutCopy .eyebrow{margin-bottom:15px}
+.aboutCopy h2{
+  font-family:Georgia,serif;
+  font-size:clamp(32px,4vw,46px);
+  font-weight:500;
+  line-height:1.15;
+  margin:0 0 20px;
+}
+.aboutCopy p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  margin:0 0 16px;
+}
+.aboutPoints{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:27px;
+}
+.aboutPoint{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#433a35;
+  font-size:12px;
+  font-weight:700;
+}
+.aboutPoint span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  flex:0 0 28px;
+  border-radius:50%;
+  color:var(--red);
+  background:#f8eee8;
+}
+
+/* ADVANTAGES */
 .features{
   padding:55px 0;
   color:#fff;
@@ -396,37 +547,81 @@ a{color:inherit}
   line-height:1.6;
 }
 
+/* CONTACT CTA */
+.contactBand{
+  padding:65px 0;
+  background:#f8f3ed;
+}
+.contactBandInner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+.contactBand h2{
+  font-family:Georgia,serif;
+  font-size:clamp(28px,4vw,40px);
+  font-weight:500;
+  margin:0 0 10px;
+}
+.contactBand p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin:0;
+}
+
 /* FOOTER */
 .footer{
-  padding:55px 0;
+  padding:60px 0 25px;
   background:#211d1d;
   color:#fff;
 }
 .footerGrid{
   display:grid;
-  grid-template-columns:1fr 1.3fr auto;
-  gap:35px;
+  grid-template-columns:1.1fr 1fr 1fr;
+  gap:40px;
 }
 .footer .brand{color:#fff}
 .footer .brand small{color:var(--gold)}
 .footer p{
   color:#c8c0b9;
   font-size:12px;
-  line-height:1.8;
+  line-height:1.9;
 }
-.footer b{color:#e5c88f}
-.footer a{color:#e5c88f;text-decoration:none}
-.copyright{
-  align-self:end;
-  color:#aaa;
+.footer h3{
+  color:#e5c88f;
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:500;
+  margin:0 0 17px;
+}
+.footer a{
+  color:#e5c88f;
+  text-decoration:none;
+}
+.footer a:hover{color:#fff}
+.footerLinks{
+  display:grid;
+  gap:12px;
+  font-size:12px;
+}
+.footerBottom{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  border-top:1px solid rgba(255,255,255,.12);
+  margin-top:40px;
+  padding-top:20px;
+  color:#a9a09a;
   font-size:11px;
 }
 
-/* CART */
+/* CART DRAWER */
 .overlay{
   position:fixed;
   inset:0;
-  z-index:50;
+  z-index:80;
   display:none;
   background:rgba(15,12,10,.65);
 }
@@ -498,10 +693,7 @@ a{color:inherit}
   font-size:17px;
   font-weight:900;
 }
-.checkout{
-  display:grid;
-  gap:11px;
-}
+.checkout{display:grid;gap:11px}
 .checkout input{
   width:100%;
   padding:14px;
@@ -536,15 +728,17 @@ a{color:inherit}
 }
 
 /* RESPONSIVE */
-@media(max-width:1000px){
-  .links{gap:15px}
-  .links a{font-size:12px}
+@media(max-width:1050px){
+  .links{gap:17px}
+  .links a{font-size:11px}
   .products{grid-template-columns:repeat(2,minmax(0,1fr))}
   .heroPic{height:430px}
+  .aboutGrid{gap:35px}
 }
 @media(max-width:850px){
-  .nav{min-height:75px}
+  .nav{min-height:75px;gap:10px}
   .links{display:none}
+  .mobileMenuBtn{display:block}
   .hero{padding:45px 0}
   .heroGrid{grid-template-columns:1fr;gap:28px}
   .heroPic{height:420px}
@@ -552,19 +746,22 @@ a{color:inherit}
   .catalogSidebar{position:static}
   .filters{flex-direction:row;flex-wrap:wrap}
   .filter{width:auto}
+  .aboutGrid{grid-template-columns:1fr;gap:35px}
+  .aboutVisual{min-height:300px}
   .featureGrid{grid-template-columns:1fr;gap:22px}
   .footerGrid{grid-template-columns:1fr 1fr}
-  .copyright{grid-column:1/-1}
+  .footerGrid>div:first-child{grid-column:1/-1}
 }
 @media(max-width:520px){
   .wrap{width:92%}
-  .top{font-size:9px;letter-spacing:1px}
-  .brand{font-size:19px}
-  .brand small{font-size:8px}
-  .nav{gap:8px}
+  .top{font-size:8px;letter-spacing:1px}
+  .brand{font-size:20px;letter-spacing:1px}
+  .brand small{font-size:7px;letter-spacing:1.3px}
+  .nav{gap:7px}
   .actions{gap:7px}
-  .lang{padding:9px 7px;font-size:12px}
-  .cartbtn{padding:10px 11px;font-size:12px}
+  .lang{padding:9px 8px;font-size:11px}
+  .cartbtn{padding:10px 12px;font-size:11px}
+  .mobileMenuBtn{width:37px;height:37px}
   .hero{padding:35px 0}
   .hero h1{font-size:39px}
   .hero p{font-size:14px}
@@ -590,8 +787,16 @@ a{color:inherit}
   .pcat{font-size:10px}
   .price{font-size:13px}
   .add{width:34px;height:34px;flex-basis:34px;font-size:21px}
-  .footerGrid{grid-template-columns:1fr;gap:15px}
-  .copyright{grid-column:auto}
+  .aboutSection{padding:55px 0}
+  .aboutVisual{min-height:240px}
+  .aboutMonogram{font-size:60px}
+  .aboutCopy h2{font-size:33px}
+  .aboutPoints{grid-template-columns:1fr}
+  .contactBand{padding:45px 0}
+  .contactBandInner{align-items:flex-start;flex-direction:column}
+  .footerGrid{grid-template-columns:1fr;gap:25px}
+  .footerGrid>div:first-child{grid-column:auto}
+  .footerBottom{flex-direction:column}
   .drawer{padding:18px}
 }
 </style>
@@ -604,10 +809,10 @@ a{color:inherit}
 </div>
 
 <header class="wrap nav">
-  <div class="brand">
+  <a href="#home" class="brand" style="text-decoration:none">
     NURLI HAYOT
     <small id="tagline">SANTEXNIKA VA HAMMOM JIHOZLARI</small>
-  </div>
+  </a>
 
   <nav class="links">
     <a href="#home" data-i="home">Bosh sahifa</a>
@@ -617,414 +822,399 @@ a{color:inherit}
   </nav>
 
   <div class="actions">
-    <select class="lang" id="lang" aria-label="Language">
+    <select class="lang" id="lang" aria-label="Tilni tanlang">
       <option value="uz">UZ</option>
       <option value="ru">RU</option>
     </select>
     <button class="cartbtn" onclick="openCart()" id="cartLabel">
       Savat <span id="count">0</span>
     </button>
+    <button class="mobileMenuBtn" id="mobileMenuBtn"
+      onclick="toggleMobileMenu()" aria-label="Menyuni ochish">☰</button>
   </div>
+
+  <nav class="mobileMenu" id="mobileMenu">
+    <a href="#home" data-i="home" onclick="closeMobileMenu()">Bosh sahifa</a>
+    <a href="#products" data-i="products" onclick="closeMobileMenu()">Mahsulotlar</a>
+    <a href="#about" data-i="about" onclick="closeMobileMenu()">Biz haqimizda</a>
+    <a href="#contact" data-i="contact" onclick="closeMobileMenu()">Aloqa</a>
+  </nav>
 </header>
 
 <main>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="wrap heroGrid">
-
-      <div class="heroContent">
-        <div class="eyebrow" id="heroEyebrow">
-          SIFAT • ISHONCH • QULAYLIK
-        </div>
-
-        <h1 id="heroTitle">Uyingiz uchun<br>premium qulaylik.</h1>
-
-        <p id="heroText">
-          NURLI HAYOT bilan uyingizga nafislik olib kiring.
-          Sifatli santexnika, zamonaviy dizayn va ishonchli xizmat —
-          barchasi bir joyda.
-        </p>
-
-        <div class="heroButtons">
-          <a href="#products" class="primary" id="shopNow">
-            Mahsulotlarni ko‘rish →
-          </a>
-          <a href="https://t.me/NurliHayotShopBot"
-             target="_blank"
-             rel="noopener"
-             class="secondary"
-             id="telegramButton">
-            Telegram orqali buyurtma
-          </a>
-        </div>
-      </div>
-
-      <div class="heroPic">
-        <img src="./hero-banner.png"
-             alt="NURLI HAYOT hammom va santexnika banneri">
-        <div class="heroTag" id="heroTag">
-          SIFAT VA ISHONCH — HAR KUN
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CATALOG -->
-  <section class="catalogSection" id="products">
-    <div class="wrap">
-
-      <div class="sectionHead">
-        <div class="eyebrow" id="collectionEyebrow">BIZNING TANLOV</div>
-        <h2 id="collectionTitle">Mahsulotlar katalogi</h2>
-        <div class="sub" id="collectionSub">
-          Uyingiz uchun kerakli santexnika mahsulotlarini tanlang.
-        </div>
-      </div>
-
-      <div class="catalogLayout">
-
-        <aside class="catalogSidebar">
-          <h3 id="categoryTitle">Kategoriyalar</h3>
-          <div class="filters" id="filters"></div>
-        </aside>
-
-        <div class="catalogMain">
-          <div class="catalogTop">
-            <span id="catalogLabel">NURLI HAYOT — Mahsulotlar</span>
-            <span id="catalogSlogan">Sifat va ishonch</span>
-          </div>
-
-          <div class="products" id="productGrid"></div>
-        </div>
-
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap heroGrid">
+    <div class="heroContent">
+      <div class="eyebrow" id="heroEyebrow">SIFAT • ISHONCH • QULAYLIK</div>
+      <h1 id="heroTitle">Uyingiz uchun<br>premium qulaylik.</h1>
+      <p id="heroText">
+        NURLI HAYOT bilan uyingizga nafislik olib kiring.
+        Sifatli santexnika, zamonaviy dizayn va ishonchli xizmat —
+        barchasi bir joyda.
+      </p>
+      <div class="heroButtons">
+        <a href="#products" class="primary" id="shopNow">Mahsulotlarni ko‘rish →</a>
+        <a href="https://t.me/NurliHayotShopBot"
+           target="_blank" rel="noopener"
+           class="secondary" id="telegramButton">
+          Telegram orqali buyurtma
+        </a>
       </div>
     </div>
-  </section>
 
-  <!-- FEATURES -->
-  <section class="features" id="about">
-    <div class="wrap featureGrid">
-
-      <div class="feature">
-        <div class="featureIcon">✦</div>
-        <div>
-          <b id="f1">Sifatli mahsulotlar</b>
-          <span id="f1s">Tanlangan va ishonchli jihozlar</span>
-        </div>
-      </div>
-
-      <div class="feature">
-        <div class="featureIcon">◷</div>
-        <div>
-          <b id="f2">Qulay buyurtma</b>
-          <span id="f2s">Bir necha bosqichda rasmiylashtiring</span>
-        </div>
-      </div>
-
-      <div class="feature">
-        <div class="featureIcon">♡</div>
-        <div>
-          <b id="f3">Mijozlar e’tibori</b>
-          <span id="f3s">Sizga yordam berishga tayyormiz</span>
-        </div>
-      </div>
-
+    <div class="heroPic">
+      <img src="./hero-banner.png" alt="NURLI HAYOT premium hammom interyeri">
+      <div class="heroTag" id="heroTag">SIFAT VA ISHONCH — HAR KUN</div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- PRODUCTS: EXISTING 10 ITEMS ARE UNCHANGED -->
+<section class="catalogSection" id="products">
+  <div class="wrap">
+    <div class="sectionHead">
+      <div class="eyebrow" id="collectionEyebrow">BIZNING TANLOV</div>
+      <h2 id="collectionTitle">Mahsulotlar katalogi</h2>
+      <div class="sub" id="collectionSub">
+        Uyingiz uchun kerakli santexnika mahsulotlarini tanlang.
+      </div>
+    </div>
+
+    <div class="catalogLayout">
+      <aside class="catalogSidebar">
+        <h3 id="categoryTitle">Kategoriyalar</h3>
+        <div class="filters" id="filters"></div>
+      </aside>
+
+      <div class="catalogMain">
+        <div class="catalogTop">
+          <span id="catalogLabel">NURLI HAYOT — Mahsulotlar</span>
+          <span id="catalogSlogan">Sifat va ishonch</span>
+        </div>
+        <div class="products" id="productGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="aboutSection" id="about">
+  <div class="wrap aboutGrid">
+    <div class="aboutVisual">
+      <div class="aboutVisualInner">
+        <div class="aboutMonogram">NH</div>
+        <small>NURLI HAYOT</small>
+      </div>
+    </div>
+
+    <div class="aboutCopy">
+      <div class="eyebrow" id="aboutEyebrow">BIZ HAQIMIZDA</div>
+      <h2 id="aboutTitle">Uyingizdagi qulaylik — bizning maqsadimiz.</h2>
+      <p id="aboutText1">
+        NURLI HAYOT — uyingiz uchun santexnika va hammom jihozlarini
+        tanlashda ishonchli hamkoringiz.
+      </p>
+      <p id="aboutText2">
+        Biz xarid jarayonini sodda va qulay qilishga intilamiz.
+        Sizga kerakli mahsulotni tanlash va buyurtma berishda yordam berishga tayyormiz.
+      </p>
+
+      <div class="aboutPoints">
+        <div class="aboutPoint"><span>✓</span><b id="aboutPoint1">Tanlangan mahsulotlar</b></div>
+        <div class="aboutPoint"><span>✓</span><b id="aboutPoint2">Qulay buyurtma</b></div>
+        <div class="aboutPoint"><span>✓</span><b id="aboutPoint3">Mijozlarga e’tibor</b></div>
+        <div class="aboutPoint"><span>✓</span><b id="aboutPoint4">Aloqa doimo ochiq</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="features">
+  <div class="wrap featureGrid">
+    <div class="feature">
+      <div class="featureIcon">✦</div>
+      <div>
+        <b id="f1">Sifatli mahsulotlar</b>
+        <span id="f1s">Tanlangan va ishonchli jihozlar</span>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="featureIcon">◷</div>
+      <div>
+        <b id="f2">Qulay buyurtma</b>
+        <span id="f2s">Bir necha bosqichda rasmiylashtiring</span>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="featureIcon">♡</div>
+      <div>
+        <b id="f3">Mijozlar e’tibori</b>
+        <span id="f3s">Sizga yordam berishga tayyormiz</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CALL TO ACTION -->
+<section class="contactBand">
+  <div class="wrap contactBandInner">
+    <div>
+      <h2 id="contactBandTitle">Sizga yordam berishga tayyormiz.</h2>
+      <p id="contactBandText">Savollaringiz bo‘lsa, biz bilan bog‘laning.</p>
+    </div>
+    <a href="https://t.me/NurliHayotShopBot"
+       target="_blank" rel="noopener"
+       class="primary" id="contactBandButton">
+      Telegram orqali bog‘lanish →
+    </a>
+  </div>
+</section>
 
 </main>
 
 <!-- FOOTER -->
 <footer class="footer" id="contact">
-  <div class="wrap footerGrid">
-
-    <div>
-      <div class="brand">
-        NURLI HAYOT
-        <small>SANTEXNIKA VA HAMMOM JIHOZLARI</small>
+  <div class="wrap">
+    <div class="footerGrid">
+      <div>
+        <div class="brand">
+          NURLI HAYOT
+          <small>SANTEXNIKA VA HAMMOM JIHOZLARI</small>
+        </div>
+        <p id="footDesc">Santexnika va hammom jihozlari do‘koni.</p>
       </div>
-      <p id="footDesc">Santexnika va hammom jihozlari do‘koni.</p>
+
+      <div>
+        <h3 id="contactTitle">Bog‘lanish</h3>
+        <p id="phoneText">Telefon: +998 98 200 51 00</p>
+        <p id="addressText">
+          Manzil: Andijon viloyati, Asaka shahri.
+          Mo‘ljal: Bunyodkor qurilish mollari do‘koni
+        </p>
+      </div>
+
+      <div>
+        <h3 id="footerLinksTitle">Foydali havolalar</h3>
+        <div class="footerLinks">
+          <a href="#home" id="footerHome">Bosh sahifa</a>
+          <a href="#products" id="footerProducts">Mahsulotlar</a>
+          <a href="#about" id="footerAbout">Biz haqimizda</a>
+          <a href="https://t.me/NurliHayotShopBot"
+             target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
     </div>
 
-    <div>
-      <b id="contactTitle">Bog‘lanish</b>
-      <p id="phoneText">Telefon: +998 98 200 51 00</p>
-      <p id="addressText">
-        Manzil: Andijon viloyati, Asaka shahri.
-        Mo‘ljal: Bunyodkor qurilish mollari do‘koni
-      </p>
-      <p>
-        <a href="https://t.me/NurliHayotShopBot"
-           target="_blank" rel="noopener">
-          Telegram
-        </a>
-      </p>
+    <div class="footerBottom">
+      <span>© 2026 NURLI HAYOT</span>
+      <span id="footerSlogan">Sifat, ishonch va qulaylik.</span>
     </div>
-
-    <div class="copyright">© 2026 NURLI HAYOT</div>
-
   </div>
 </footer>
 
 <!-- CART DRAWER -->
 <div class="overlay" id="overlay" onclick="outsideCart(event)">
   <aside class="drawer">
-
     <div class="drawerHead">
       <h2 id="cartTitle">Savat</h2>
-      <button class="close" onclick="closeCart()" aria-label="Close">×</button>
+      <button class="close" onclick="closeCart()" aria-label="Yopish">×</button>
     </div>
-
     <div id="cartItems"></div>
     <div id="checkoutArea"></div>
-
   </aside>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* PRODUCTS — HOZIRCHA O'ZGARTIRILMAYDI */
+/* PRODUCTS — ORIGINAL LIST PRESERVED */
 const products = [
-  {
-    id:1,
-    cat:'sink',
-    name:{uz:'Keramik rakovina',ru:'Керамическая раковина'},
-    price:890000,
-    img:'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id:2,
-    cat:'bath',
-    name:{uz:'Akril vanna',ru:'Акриловая ванна'},
-    price:2450000,
-    img:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id:3,
-    cat:'shower',
-    name:{uz:'Dush kabinasi',ru:'Душевая кабина'},
-    price:3850000,
-    img:'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id:4,
-    cat:'faucet',
-    name:{uz:'Zamonaviy smesitel',ru:'Современный смеситель'},
-    price:450000,
-    img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id:5,
-    cat:'pipes',
-    name:{uz:'Suv quvuri va fitinglar to‘plami',ru:'Трубы и комплект фитингов'},
-    price:180000,
-    img:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id:6,
-    cat:'pump',
-    name:{uz:'Suv nasosi',ru:'Водяной насос'},
-    price:1250000,
-    img:'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id:7,
-    cat:'heater',
-    name:{uz:'Suv isitkich',ru:'Водонагреватель'},
-    price:1950000,
-    img:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id:8,
-    cat:'accessories',
-    name:{uz:'Hammom aksessuarlari to‘plami',ru:'Набор аксессуаров для ванной'},
-    price:320000,
-    img:'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id:9,
-    cat:'other',
-    name:{uz:'Santexnika uchun montaj to‘plami',ru:'Монтажный набор для сантехники'},
-    price:275000,
-    img:'https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    id:10,
-    cat:'toilet',
-    name:{uz:'Kompakt unitaz',ru:'Унитаз-компакт'},
-    price:1650000,
-    img:'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80'
-  }
+  {id:1,cat:'sink',name:{uz:'Keramik rakovina',ru:'Керамическая раковина'},price:890000,img:'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=80'},
+  {id:2,cat:'bath',name:{uz:'Akril vanna',ru:'Акриловая ванна'},price:2450000,img:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80'},
+  {id:3,cat:'shower',name:{uz:'Dush kabinasi',ru:'Душевая кабина'},price:3850000,img:'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=80'},
+  {id:4,cat:'faucet',name:{uz:'Zamonaviy smesitel',ru:'Современный смеситель'},price:450000,img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80'},
+  {id:5,cat:'pipes',name:{uz:'Suv quvuri va fitinglar to‘plami',ru:'Трубы и комплект фитингов'},price:180000,img:'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80'},
+  {id:6,cat:'pump',name:{uz:'Suv nasosi',ru:'Водяной насос'},price:1250000,img:'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=700&q=80'},
+  {id:7,cat:'heater',name:{uz:'Suv isitkich',ru:'Водонагреватель'},price:1950000,img:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=80'},
+  {id:8,cat:'accessories',name:{uz:'Hammom aksessuarlari to‘plami',ru:'Набор аксессуаров для ванной'},price:320000,img:'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=700&q=80'},
+  {id:9,cat:'other',name:{uz:'Santexnika uchun montaj to‘plami',ru:'Монтажный набор для сантехники'},price:275000,img:'https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=700&q=80'},
+  {id:10,cat:'toilet',name:{uz:'Kompakt unitaz',ru:'Унитаз-компакт'},price:1650000,img:'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80'}
 ];
 
-/* UZBEK AND RUSSIAN TEXT */
+/* LANGUAGE TEXT */
 const dict = {
-  uz:{
-    announcement:'SIFATLI SANTEXNIKA · UYINGIZ UCHUN ISHONCHLI TANLOV',
-    tagline:'SANTEXNIKA VA HAMMOM JIHOZLARI',
-    home:'Bosh sahifa',
-    products:'Mahsulotlar',
-    about:'Biz haqimizda',
-    contact:'Aloqa',
-    cart:'Savat',
-    eyebrow:'SIFAT • ISHONCH • QULAYLIK',
-    title:'Uyingiz uchun<br>premium qulaylik.',
-    hero:'NURLI HAYOT bilan uyingizga nafislik olib kiring. Sifatli santexnika, zamonaviy dizayn va ishonchli xizmat — barchasi bir joyda.',
-    shop:'Mahsulotlarni ko‘rish →',
-    telegram:'Telegram orqali buyurtma',
-    tag:'SIFAT VA ISHONCH — HAR KUN',
-    collection:'BIZNING TANLOV',
-    popular:'Mahsulotlar katalogi',
-    sub:'Uyingiz uchun kerakli santexnika mahsulotlarini tanlang.',
-    categories:'Kategoriyalar',
-    catalog:'NURLI HAYOT — Mahsulotlar',
-    slogan:'Sifat va ishonch',
-    all:'Barchasi',
-    faucet:'Smesitellar',
-    sink:'Rakovinalar',
-    shower:'Dush kabinalari',
-    bath:'Vannalar',
-    pipes:'Quvurlar va fitinglar',
-    pump:'Suv nasoslari',
-    heater:'Suv isitkichlar',
-    accessories:'Hammom aksessuarlari',
-    other:'Boshqa mahsulotlar',
-    toilet:'Unitazlar',
-    add:'Savatga qo‘shish',
-    f1:'Sifatli mahsulotlar',
-    f1s:'Tanlangan va ishonchli jihozlar',
-    f2:'Qulay buyurtma',
-    f2s:'Bir necha bosqichda rasmiylashtiring',
-    f3:'Mijozlar e’tibori',
-    f3s:'Sizga yordam berishga tayyormiz',
-    desc:'Santexnika va hammom jihozlari do‘koni.',
-    contactTitle:'Bog‘lanish',
-    phone:'Telefon: +998 98 200 51 00',
-    address:'Manzil: Andijon viloyati, Asaka shahri. Mo‘ljal: Bunyodkor qurilish mollari do‘koni',
-    empty:'Savatingiz hozircha bo‘sh.',
-    total:'Jami',
-    name:'Ismingiz',
-    phoneph:'Telefon raqamingiz',
-    addrph:'Yetkazib berish manzili',
-    order:'Buyurtmani yuborish',
-    sending:'Yuborilmoqda...',
-    sent:'Buyurtma muvaffaqiyatli yuborildi! Tez orada siz bilan bog‘lanamiz.',
-    error:'Buyurtma yuborilmadi. Iltimos, +998 98 200 51 00 raqamiga qo‘ng‘iroq qiling.',
-    added:'Mahsulot savatga qo‘shildi'
-  },
-  ru:{
-    announcement:'КАЧЕСТВЕННАЯ САНТЕХНИКА · НАДЁЖНЫЙ ВЫБОР ДЛЯ ВАШЕГО ДОМА',
-    tagline:'САНТЕХНИКА И ТОВАРЫ ДЛЯ ВАННОЙ',
-    home:'Главная',
-    products:'Каталог',
-    about:'О нас',
-    contact:'Контакты',
-    cart:'Корзина',
-    eyebrow:'КАЧЕСТВО • ДОВЕРИЕ • КОМФОРТ',
-    title:'Премиальный комфорт<br>для вашего дома.',
-    hero:'Добавьте элегантность в ваш дом вместе с NURLI HAYOT. Качественная сантехника, современный дизайн и надёжный сервис — всё в одном месте.',
-    shop:'Смотреть товары →',
-    telegram:'Заказать через Telegram',
-    tag:'КАЧЕСТВО И ДОВЕРИЕ — КАЖДЫЙ ДЕНЬ',
-    collection:'НАШ ВЫБОР',
-    popular:'Каталог товаров',
-    sub:'Выберите сантехнику для вашего дома.',
-    categories:'Категории',
-    catalog:'NURLI HAYOT — Товары',
-    slogan:'Качество и доверие',
-    all:'Все товары',
-    faucet:'Смесители',
-    sink:'Раковины',
-    shower:'Душевые кабины',
-    bath:'Ванны',
-    pipes:'Трубы и фитинги',
-    pump:'Водяные насосы',
-    heater:'Водонагреватели',
-    accessories:'Аксессуары для ванной',
-    other:'Другие товары',
-    toilet:'Унитазы',
-    add:'В корзину',
-    f1:'Качественные товары',
-    f1s:'Проверенные и надёжные изделия',
-    f2:'Удобный заказ',
-    f2s:'Оформление за несколько шагов',
-    f3:'Забота о клиентах',
-    f3s:'Всегда готовы помочь',
-    desc:'Магазин сантехники и товаров для ванной.',
-    contactTitle:'Контакты',
-    phone:'Телефон: +998 98 200 51 00',
-    address:'Адрес: Андижанская область, город Асака. Ориентир: магазин строительных материалов Bunyodkor',
-    empty:'Ваша корзина пока пуста.',
-    total:'Итого',
-    name:'Ваше имя',
-    phoneph:'Ваш номер телефона',
-    addrph:'Адрес доставки',
-    order:'Отправить заказ',
-    sending:'Отправка...',
-    sent:'Заказ успешно отправлен! Скоро мы с вами свяжемся.',
-    error:'Не удалось отправить заказ. Позвоните: +998 98 200 51 00.',
-    added:'Товар добавлен в корзину'
-  }
+uz:{
+  announcement:'SIFATLI SANTEXNIKA · UYINGIZ UCHUN ISHONCHLI TANLOV',
+  tagline:'SANTEXNIKA VA HAMMOM JIHOZLARI',
+  home:'Bosh sahifa',products:'Mahsulotlar',about:'Biz haqimizda',contact:'Aloqa',
+  cart:'Savat',
+  eyebrow:'SIFAT • ISHONCH • QULAYLIK',
+  title:'Uyingiz uchun<br>premium qulaylik.',
+  hero:'NURLI HAYOT bilan uyingizga nafislik olib kiring. Sifatli santexnika, zamonaviy dizayn va ishonchli xizmat — barchasi bir joyda.',
+  shop:'Mahsulotlarni ko‘rish →',
+  telegram:'Telegram orqali buyurtma',
+  tag:'SIFAT VA ISHONCH — HAR KUN',
+  collection:'BIZNING TANLOV',
+  popular:'Mahsulotlar katalogi',
+  sub:'Uyingiz uchun kerakli santexnika mahsulotlarini tanlang.',
+  categories:'Kategoriyalar',
+  catalog:'NURLI HAYOT — Mahsulotlar',
+  slogan:'Sifat va ishonch',
+  all:'Barchasi',faucet:'Smesitellar',sink:'Rakovinalar',
+  shower:'Dush kabinalari',bath:'Vannalar',
+  pipes:'Quvurlar va fitinglar',pump:'Suv nasoslari',
+  heater:'Suv isitkichlar',accessories:'Hammom aksessuarlari',
+  other:'Boshqa mahsulotlar',toilet:'Unitazlar',
+  add:'Savatga qo‘shish',
+  aboutEyebrow:'BIZ HAQIMIZDA',
+  aboutTitle:'Uyingizdagi qulaylik — bizning maqsadimiz.',
+  aboutText1:'NURLI HAYOT — uyingiz uchun santexnika va hammom jihozlarini tanlashda ishonchli hamkoringiz.',
+  aboutText2:'Biz xarid jarayonini sodda va qulay qilishga intilamiz. Sizga kerakli mahsulotni tanlash va buyurtma berishda yordam berishga tayyormiz.',
+  aboutPoint1:'Tanlangan mahsulotlar',aboutPoint2:'Qulay buyurtma',
+  aboutPoint3:'Mijozlarga e’tibor',aboutPoint4:'Aloqa doimo ochiq',
+  f1:'Sifatli mahsulotlar',f1s:'Tanlangan va ishonchli jihozlar',
+  f2:'Qulay buyurtma',f2s:'Bir necha bosqichda rasmiylashtiring',
+  f3:'Mijozlar e’tibori',f3s:'Sizga yordam berishga tayyormiz',
+  contactBandTitle:'Sizga yordam berishga tayyormiz.',
+  contactBandText:'Savollaringiz bo‘lsa, biz bilan bog‘laning.',
+  contactBandButton:'Telegram orqali bog‘lanish →',
+  desc:'Santexnika va hammom jihozlari do‘koni.',
+  contactTitle:'Bog‘lanish',
+  phone:'Telefon: +998 98 200 51 00',
+  address:'Manzil: Andijon viloyati, Asaka shahri. Mo‘ljal: Bunyodkor qurilish mollari do‘koni',
+  footerLinksTitle:'Foydali havolalar',
+  footerSlogan:'Sifat, ishonch va qulaylik.',
+  empty:'Savatingiz hozircha bo‘sh.',
+  total:'Jami',name:'Ismingiz',phoneph:'Telefon raqamingiz',
+  addrph:'Yetkazib berish manzili',order:'Buyurtmani yuborish',
+  sending:'Yuborilmoqda...',
+  sent:'Buyurtma muvaffaqiyatli yuborildi! Tez orada siz bilan bog‘lanamiz.',
+  error:'Buyurtma yuborilmadi. Iltimos, +998 98 200 51 00 raqamiga qo‘ng‘iroq qiling.',
+  added:'Mahsulot savatga qo‘shildi'
+},
+ru:{
+  announcement:'КАЧЕСТВЕННАЯ САНТЕХНИКА · НАДЁЖНЫЙ ВЫБОР ДЛЯ ВАШЕГО ДОМА',
+  tagline:'САНТЕХНИКА И ТОВАРЫ ДЛЯ ВАННОЙ',
+  home:'Главная',products:'Каталог',about:'О нас',contact:'Контакты',
+  cart:'Корзина',
+  eyebrow:'КАЧЕСТВО • ДОВЕРИЕ • КОМФОРТ',
+  title:'Премиальный комфорт<br>для вашего дома.',
+  hero:'Добавьте элегантность в ваш дом вместе с NURLI HAYOT. Качественная сантехника, современный дизайн и надёжный сервис — всё в одном месте.',
+  shop:'Смотреть товары →',
+  telegram:'Заказать через Telegram',
+  tag:'КАЧЕСТВО И ДОВЕРИЕ — КАЖДЫЙ ДЕНЬ',
+  collection:'НАШ ВЫБОР',
+  popular:'Каталог товаров',
+  sub:'Выберите сантехнику для вашего дома.',
+  categories:'Категории',
+  catalog:'NURLI HAYOT — Товары',
+  slogan:'Качество и доверие',
+  all:'Все товары',faucet:'Смесители',sink:'Раковины',
+  shower:'Душевые кабины',bath:'Ванны',
+  pipes:'Трубы и фитинги',pump:'Водяные насосы',
+  heater:'Водонагреватели',accessories:'Аксессуары для ванной',
+  other:'Другие товары',toilet:'Унитазы',
+  add:'В корзину',
+  aboutEyebrow:'О НАС',
+  aboutTitle:'Комфорт вашего дома — наша цель.',
+  aboutText1:'NURLI HAYOT — ваш надёжный партнёр в выборе сантехники и товаров для ванной комнаты.',
+  aboutText2:'Мы стремимся сделать покупки простыми и удобными. Готовы помочь вам выбрать нужный товар и оформить заказ.',
+  aboutPoint1:'Подобранные товары',aboutPoint2:'Удобный заказ',
+  aboutPoint3:'Внимание к клиентам',aboutPoint4:'Всегда на связи',
+  f1:'Качественные товары',f1s:'Проверенные и надёжные изделия',
+  f2:'Удобный заказ',f2s:'Оформление за несколько шагов',
+  f3:'Забота о клиентах',f3s:'Всегда готовы помочь',
+  contactBandTitle:'Мы всегда готовы вам помочь.',
+  contactBandText:'Если у вас есть вопросы, свяжитесь с нами.',
+  contactBandButton:'Связаться через Telegram →',
+  desc:'Магазин сантехники и товаров для ванной.',
+  contactTitle:'Контакты',
+  phone:'Телефон: +998 98 200 51 00',
+  address:'Адрес: Андижанская область, город Асака. Ориентир: магазин строительных материалов Bunyodkor',
+  footerLinksTitle:'Полезные ссылки',
+  footerSlogan:'Качество, доверие и комфорт.',
+  empty:'Ваша корзина пока пуста.',
+  total:'Итого',name:'Ваше имя',phoneph:'Ваш номер телефона',
+  addrph:'Адрес доставки',order:'Отправить заказ',
+  sending:'Отправка...',
+  sent:'Заказ успешно отправлен! Скоро мы с вами свяжемся.',
+  error:'Не удалось отправить заказ. Позвоните: +998 98 200 51 00.',
+  added:'Товар добавлен в корзину'
+}
 };
 
 let lang='uz';
 let filter='all';
 let cart={};
 
-const money = n =>
-  new Intl.NumberFormat('ru-RU').format(n)+' so‘m';
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' so‘m';
+function t(key){return dict[lang][key]||key}
 
-function t(key){
-  return dict[lang][key] || key;
+/* MOBILE MENU */
+function toggleMobileMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
 }
 
+/* LANGUAGE RENDERING */
 function renderText(){
   document.documentElement.lang=lang;
 
-  document.getElementById('announcement').textContent=t('announcement');
-  document.getElementById('tagline').textContent=t('tagline');
-
-  document.querySelectorAll('[data-i]').forEach(el=>{
-    el.textContent=t(el.dataset.i);
-  });
-
-  document.getElementById('cartLabel').innerHTML=
-    t('cart')+' <span id="count">'+count()+'</span>';
-
-  const textMap={
+  const ids={
+    announcement:'announcement',
+    tagline:'tagline',
     heroEyebrow:'eyebrow',
     heroText:'hero',
     heroTag:'tag',
     shopNow:'shop',
     telegramButton:'telegram',
     collectionEyebrow:'collection',
+    collectionTitle:'popular',
     collectionSub:'sub',
     categoryTitle:'categories',
     catalogLabel:'catalog',
     catalogSlogan:'slogan',
-    f1:'f1',
-    f1s:'f1s',
-    f2:'f2',
-    f2s:'f2s',
-    f3:'f3',
-    f3s:'f3s',
+    aboutEyebrow:'aboutEyebrow',
+    aboutTitle:'aboutTitle',
+    aboutText1:'aboutText1',
+    aboutText2:'aboutText2',
+    aboutPoint1:'aboutPoint1',
+    aboutPoint2:'aboutPoint2',
+    aboutPoint3:'aboutPoint3',
+    aboutPoint4:'aboutPoint4',
+    f1:'f1',f1s:'f1s',f2:'f2',f2s:'f2s',f3:'f3',f3s:'f3s',
+    contactBandTitle:'contactBandTitle',
+    contactBandText:'contactBandText',
+    contactBandButton:'contactBandButton',
     footDesc:'desc',
     contactTitle:'contactTitle',
     phoneText:'phone',
-    addressText:'address'
+    addressText:'address',
+    footerLinksTitle:'footerLinksTitle',
+    footerSlogan:'footerSlogan',
+    footerHome:'home',
+    footerProducts:'products',
+    footerAbout:'about'
   };
 
-  Object.keys(textMap).forEach(id=>{
+  Object.keys(ids).forEach(id=>{
     const el=document.getElementById(id);
-    if(el)el.textContent=t(textMap[id]);
+    if(el)el.textContent=t(ids[id]);
   });
 
   document.getElementById('heroTitle').innerHTML=t('title');
-  document.getElementById('collectionTitle').textContent=t('popular');
+  document.getElementById('cartLabel').innerHTML=
+    t('cart')+' <span id="count">'+count()+'</span>';
   document.getElementById('cartTitle').textContent=t('cart');
+
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    el.textContent=t(el.dataset.i);
+  });
 
   renderFilters();
   renderProducts();
@@ -1040,17 +1230,14 @@ function renderFilters(){
     'all','sink','bath','shower','faucet',
     'pipes','pump','heater','accessories','other','toilet'
   ];
-
   document.getElementById('filters').innerHTML=
     categories.map(category=>`
-      <button
-        class="filter ${filter===category?'active':''}"
+      <button class="filter ${filter===category?'active':''}"
         onclick="setFilter('${category}')">
         ${t(category)}
       </button>
     `).join('');
 }
-
 function setFilter(category){
   filter=category;
   renderFilters();
@@ -1060,76 +1247,56 @@ function setFilter(category){
 /* PRODUCT CARDS */
 function renderProducts(){
   const list=products.filter(product=>
-    filter==='all' || product.cat===filter
+    filter==='all'||product.cat===filter
   );
-
   document.getElementById('productGrid').innerHTML=
     list.map(product=>`
       <article class="product">
-        <img
-          src="${product.img}"
-          alt="${product.name[lang]}"
-          loading="lazy">
-
+        <img src="${product.img}" alt="${product.name[lang]}" loading="lazy">
         <div class="pbody">
           <div class="pname">${product.name[lang]}</div>
           <div class="pcat">${t(product.cat)}</div>
-
           <div class="priceRow">
             <span class="price">${money(product.price)}</span>
-            <button
-              class="add"
-              aria-label="${t('add')}"
-              onclick="add(${product.id})">
-              +
-            </button>
+            <button class="add" aria-label="${t('add')}"
+              onclick="add(${product.id})">+</button>
           </div>
         </div>
       </article>
     `).join('');
 }
 
-/* CART FUNCTIONS */
+/* CART */
 function count(){
   return Object.values(cart).reduce((sum,quantity)=>sum+quantity,0);
 }
-
 function updateCount(){
   const el=document.getElementById('count');
   if(el)el.textContent=count();
 }
-
 function add(id){
   cart[id]=(cart[id]||0)+1;
   updateCount();
   toast(t('added'));
 }
-
 function openCart(){
   document.getElementById('overlay').style.display='block';
   renderCart();
 }
-
 function closeCart(){
   document.getElementById('overlay').style.display='none';
 }
-
 function outsideCart(event){
   if(event.target.id==='overlay')closeCart();
 }
-
 function change(id,amount){
   cart[id]=(cart[id]||0)+amount;
-
-  if(cart[id]<=0){
-    delete cart[id];
-  }
-
+  if(cart[id]<=0)delete cart[id];
   updateCount();
   renderCart();
 }
 
-/* CART CONTENT */
+/* CART DISPLAY */
 function renderCart(){
   const ids=Object.keys(cart);
   const box=document.getElementById('cartItems');
@@ -1143,11 +1310,9 @@ function renderCart(){
 
   box.innerHTML=ids.map(id=>{
     const product=products.find(item=>item.id==id);
-
     return `
       <div class="cartline">
         <img src="${product.img}" alt="${product.name[lang]}">
-
         <div>
           <b>${product.name[lang]}</b>
           <div class="qty">
@@ -1156,7 +1321,6 @@ function renderCart(){
             <button onclick="change(${id},1)">+</button>
           </div>
         </div>
-
         <b>${money(product.price*cart[id])}</b>
       </div>
     `;
@@ -1172,43 +1336,24 @@ function renderCart(){
       <span>${t('total')}</span>
       <span>${money(total)}</span>
     </div>
-
     <form class="checkout" onsubmit="submitOrder(event)">
-      <input
-        type="text"
-        name="customerName"
-        placeholder="${t('name')}"
-        autocomplete="name"
-        required>
-
-      <input
-        type="tel"
-        name="customerPhone"
-        placeholder="${t('phoneph')}"
-        autocomplete="tel"
-        required>
-
-      <input
-        type="text"
-        name="deliveryAddress"
-        placeholder="${t('addrph')}"
-        autocomplete="street-address"
-        required>
-
-      <button class="primary" type="submit">
-        ${t('order')}
-      </button>
+      <input type="text" name="customerName"
+        placeholder="${t('name')}" autocomplete="name" required>
+      <input type="tel" name="customerPhone"
+        placeholder="${t('phoneph')}" autocomplete="tel" required>
+      <input type="text" name="deliveryAddress"
+        placeholder="${t('addrph')}" autocomplete="street-address" required>
+      <button class="primary" type="submit">${t('order')}</button>
     </form>
   `;
 }
 
-/* SEND ORDER TO EXISTING BACKEND */
+/* ORDER SUBMISSION — EXISTING API CONTRACT PRESERVED */
 async function submitOrder(event){
   event.preventDefault();
 
   const form=event.currentTarget;
   const button=form.querySelector('button');
-
   if(!count())return;
 
   const formData=new FormData(form);
@@ -1216,7 +1361,6 @@ async function submitOrder(event){
 
   const items=ids.map(id=>{
     const product=products.find(item=>item.id==id);
-
     return {
       name:product.name[lang],
       quantity:cart[id],
@@ -1248,44 +1392,34 @@ async function submitOrder(event){
 
     const responseText=await response.text();
     let result={};
-
     try{
       result=responseText?JSON.parse(responseText):{};
-    }catch(error){
-      result={};
-    }
+    }catch(error){result={};}
 
     if(!response.ok){
       throw new Error(result.error||'Order failed');
     }
 
     toast(t('sent'));
-
     cart={};
     updateCount();
 
-    setTimeout(()=>{
-      closeCart();
-    },1800);
+    setTimeout(()=>closeCart(),1800);
 
   }catch(error){
     console.error('Order error:',error);
     toast(t('error'));
-
     button.disabled=false;
     button.textContent=t('order');
   }
 }
 
-/* NOTIFICATION */
+/* TOAST */
 function toast(message){
   const element=document.getElementById('toast');
-
   element.textContent=message;
   element.style.display='block';
-
   clearTimeout(window.toastTimer);
-
   window.toastTimer=setTimeout(()=>{
     element.style.display='none';
   },3000);
@@ -1297,7 +1431,7 @@ document.getElementById('lang').addEventListener('change',event=>{
   renderText();
 });
 
-/* INITIAL LOAD */
+/* INITIALIZE */
 renderText();
 </script>
 
